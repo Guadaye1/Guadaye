@@ -41,7 +41,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand h1 { font-size: 1.5rem; letter-spacing: 0.4px; }
+    .brand h1 { font-size: 1.5rem; letter-spacing: 0.4px; cursor: pointer; user-select: none; }
     .brand p { font-size: 0.85rem; opacity: 0.9; }
     .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, select, input, textarea {
@@ -55,6 +55,8 @@
       cursor: pointer;
       font-weight: 600;
       transition: transform 0.12s ease, opacity 0.15s ease;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn:active { transform: scale(0.98); }
     .btn-cream { background: var(--cream); color: var(--wood-dark); }
@@ -137,7 +139,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 20px;
@@ -159,12 +161,22 @@
       border: 1px solid #cbb499;
       background: #fff;
     }
-    .cart-item, .order-item {
+    .cart-item, .order-item, .chat-msg {
       border: 1px solid var(--border);
       background: var(--cream);
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 10px;
+    }
+    .chat-msg.admin-reply {
+      background: #f3e8da;
+      border-left: 4px solid var(--wood-mid);
+    }
+    .chat-box {
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      padding-right: 4px;
     }
     .order-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -182,15 +194,18 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1 id="storeTitle">ጓዳዬ — Guadaye</h1>
+        <h1 id="storeTitle" onclick="handleBrandTap()">ጓዳዬ — Guadaye</h1>
         <p id="storeSub">ዘመናዊ እና ባህላዊ የኪችን ዕቃዎች መሸጫ</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-cream" id="langBtn" onclick="toggleLang()">English</button>
+        <button class="btn btn-cream" onclick="openChat()">
+          <span id="chatLabel">ቻት (Chat)</span>
+        </button>
         <button class="btn btn-cream" onclick="openCart()">
           <span id="cartLabel">ቅርጫት</span> (<span id="cartCount">0</span>)
         </button>
-        <button class="btn btn-dark" onclick="openAdmin()">
+        <button class="btn btn-dark" id="adminBtn" style="display:none;" onclick="openAdmin()">
           <span id="adminLabel">አድሚን</span>
         </button>
       </div>
@@ -213,6 +228,33 @@
     <div class="filters" id="categoryFilters"></div>
     <div class="grid" id="productsGrid"></div>
   </main>
+
+  <!-- Chat Modal -->
+  <div class="modal-backdrop" id="chatModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="chatModalTitle">ቀጥታ ቻት — ጓዳዬ (Guadaye)</h3>
+        <button class="btn btn-outline" onclick="closeModal('chatModal')">✕</button>
+      </div>
+      <div class="chat-box" id="customerChatList"></div>
+      <form onsubmit="sendCustomerChat(event)">
+        <div class="form-group">
+          <label>ስምዎ (አማራጭ)</label>
+          <input type="text" id="chatSenderName" placeholder="ደንበኛ" />
+        </div>
+        <div class="form-group">
+          <label>መልዕክት ይጻፉ</label>
+          <textarea id="chatMessageInput" rows="2" required placeholder="ስለ ዕቃዎች፣ ዋጋ ወይም አድራሻ ጥያቄ ካለዎት እዚህ ይጻፉ..."></textarea>
+        </div>
+        <div class="order-actions">
+          <button type="submit" class="btn btn-wood">መልዕክት ላክ</button>
+          <a class="btn btn-outline" href="https://t.me/Guadayeshop" target="_blank" rel="noopener">✈️ Telegram</a>
+          <a class="btn btn-outline" href="https://wa.me/251983474897" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn btn-outline" href="tel:0983474897">📞 ደውል</a>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Cart Modal -->
   <div class="modal-backdrop" id="cartModal">
@@ -263,16 +305,12 @@
 
       <div id="adminLoginView">
         <p style="margin-bottom:12px; color:var(--text-muted);">
-          የአድሚን ፓስወርድ ያስገቡ (ነባሪ፡ <code>1234</code>) ወይም የ Supabase ኢሜይልና ፓስወርድ ይጠቀሙ።
+          የአድሚን የይለፍ ቃል (Password) ያስገቡ።
         </p>
         <form onsubmit="loginAdmin(event)">
           <div class="form-group">
-            <label>Email (አማራጭ)</label>
-            <input type="email" id="adminEmail" placeholder="admin@example.com" />
-          </div>
-          <div class="form-group">
-            <label>Password / Pin</label>
-            <input type="password" id="adminPass" required placeholder="1234" />
+            <label>Admin Password</label>
+            <input type="password" id="adminPass" required placeholder="Password ያስገቡ" />
           </div>
           <button type="submit" class="btn btn-wood" style="width:100%;">ግባ / Sign In</button>
         </form>
@@ -280,9 +318,10 @@
 
       <div id="adminPanelView" style="display:none;">
         <div class="tabs">
-          <button class="btn btn-wood" onclick="switchAdminTab('products')">ፕሮዳክት (Add / Edit)</button>
-          <button class="btn btn-outline" onclick="switchAdminTab('orders')">ትዕዛዞች (Orders)</button>
-          <button class="btn btn-outline" onclick="switchAdminTab('settings')">ቅንብር (Settings)</button>
+          <button class="btn btn-wood" onclick="switchAdminTab('products')">ፕሮዳክት</button>
+          <button class="btn btn-outline" onclick="switchAdminTab('orders')">ትዕዛዞች</button>
+          <button class="btn btn-outline" onclick="switchAdminTab('chat')">ቻት (Chat)</button>
+          <button class="btn btn-outline" onclick="switchAdminTab('settings')">ቅንብር</button>
           <button class="btn btn-outline" onclick="logoutAdmin()">ውጣ</button>
         </div>
 
@@ -326,6 +365,17 @@
           <div id="adminOrdersList"></div>
         </div>
 
+        <div id="adminTabChat" style="display:none;">
+          <div class="chat-box" id="adminChatList"></div>
+          <form onsubmit="sendAdminReply(event)">
+            <div class="form-group">
+              <label>ለደንበኛው መልስ ይጻፉ</label>
+              <textarea id="adminReplyInput" rows="2" required placeholder="መልስዎን እዚህ ይጻፉ..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-wood">መልስ ላክ</button>
+          </form>
+        </div>
+
         <div id="adminTabSettings" style="display:none;">
           <div class="form-group">
             <label>Supabase URL</label>
@@ -336,8 +386,8 @@
             <input type="text" id="cfgSupaKey" value="Sb_publishable_MXlQKluaVEoc6JJzngD2nA_GLmbnX2p" />
           </div>
           <div class="form-group">
-            <label>አድሚን ፒን (Admin PIN)</label>
-            <input type="text" id="cfgAdminPin" value="1234" />
+            <label>አድሚን Password ቀይር</label>
+            <input type="text" id="cfgAdminPin" value="" placeholder="አዲስ Password ያስገቡ" />
           </div>
           <button type="button" class="btn btn-wood" onclick="saveSettings()">ቅንብር አስቀምጥ</button>
         </div>
@@ -346,6 +396,7 @@
   </div>
 
   <script>
+    const DEFAULT_ADMIN_PASS = "464919zion";
     const DEFAULT_PRODUCTS = [
       {
         id: "p1",
@@ -388,12 +439,40 @@
     let activeCategory = "ALL";
     let products = JSON.parse(localStorage.getItem("guadaye_products") || "null") || DEFAULT_PRODUCTS;
     let orders = JSON.parse(localStorage.getItem("guadaye_orders") || "[]");
+    let messages = JSON.parse(localStorage.getItem("guadaye_messages") || "[]");
     let cart = [];
     let isAdminLoggedIn = false;
+    let brandTapCount = 0;
+
+    function revealAdminButton() {
+      document.getElementById("adminBtn").style.display = "inline-block";
+    }
+
+    function checkSecretAdminAccess() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "guadaye" || window.location.hash === "#admin-guadaye") {
+        revealAdminButton();
+        openAdmin();
+      }
+    }
+
+    function handleBrandTap() {
+      brandTapCount += 1;
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        revealAdminButton();
+        openAdmin();
+      }
+    }
+
+    function getAdminPass() {
+      return localStorage.getItem("guadaye_admin_pass") || DEFAULT_ADMIN_PASS;
+    }
 
     function saveState() {
       localStorage.setItem("guadaye_products", JSON.stringify(products));
       localStorage.setItem("guadaye_orders", JSON.stringify(orders));
+      localStorage.setItem("guadaye_messages", JSON.stringify(messages));
     }
 
     function svgPlaceholder(title) {
@@ -461,6 +540,78 @@
           </article>
         `;
       }).join("");
+    }
+
+    function openChat() {
+      renderCustomerChat();
+      document.getElementById("chatModal").classList.add("open");
+    }
+
+    function renderCustomerChat() {
+      const box = document.getElementById("customerChatList");
+      if (!messages.length) {
+        box.innerHTML = `<p style="color:var(--text-muted);">ጥያቄ ወይም መልዕክት ካለዎት እዚህ ይጻፉ።</p>`;
+        return;
+      }
+      box.innerHTML = messages.map(m => `
+        <div class="chat-msg ${m.from === "admin" ? "admin-reply" : ""}">
+          <strong>${m.from === "admin" ? "ጓዳዬ (Admin)" : (m.sender || "ደንበኛ")}</strong>
+          <span style="font-size:0.78rem; color:var(--text-muted); float:right;">${m.time}</span>
+          <p style="margin-top:4px;">${m.text}</p>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendCustomerChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatMessageInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const sender = document.getElementById("chatSenderName").value.trim() || "ደንበኛ";
+      messages.push({
+        from: "customer",
+        sender,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      saveState();
+      input.value = "";
+      renderCustomerChat();
+      if (isAdminLoggedIn) renderAdminChat();
+    }
+
+    function renderAdminChat() {
+      const box = document.getElementById("adminChatList");
+      if (!messages.length) {
+        box.innerHTML = `<p style="color:var(--text-muted);">እስካሁን የደንበኛ መልዕክት የለም።</p>`;
+        return;
+      }
+      box.innerHTML = messages.map(m => `
+        <div class="chat-msg ${m.from === "admin" ? "admin-reply" : ""}">
+          <strong>${m.from === "admin" ? "አንተ (Admin)" : (m.sender || "ደንበኛ")}</strong>
+          <span style="font-size:0.78rem; color:var(--text-muted); float:right;">${m.time}</span>
+          <p style="margin-top:4px;">${m.text}</p>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendAdminReply(e) {
+      e.preventDefault();
+      const input = document.getElementById("adminReplyInput");
+      const text = input.value.trim();
+      if (!text) return;
+      messages.push({
+        from: "admin",
+        sender: "ጓዳዬ",
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      saveState();
+      input.value = "";
+      renderAdminChat();
+      renderCustomerChat();
     }
 
     function addToCart(id) {
@@ -560,25 +711,28 @@
     }
 
     function openAdmin() {
+      revealAdminButton();
       document.getElementById("adminModal").classList.add("open");
       document.getElementById("adminLoginView").style.display = isAdminLoggedIn ? "none" : "block";
       document.getElementById("adminPanelView").style.display = isAdminLoggedIn ? "block" : "none";
       if (isAdminLoggedIn) {
         renderAdminProducts();
         renderAdminOrders();
+        renderAdminChat();
       }
     }
 
     function loginAdmin(e) {
       e.preventDefault();
-      const pin = localStorage.getItem("guadaye_pin") || "1234";
-      const entered = document.getElementById("adminPass").value.trim();
-      if (entered === pin || entered === "1234") {
+      const entered = document.getElementById("adminPass").value;
+      if (entered === getAdminPass()) {
         isAdminLoggedIn = true;
+        document.getElementById("adminPass").value = "";
         document.getElementById("adminLoginView").style.display = "none";
         document.getElementById("adminPanelView").style.display = "block";
         renderAdminProducts();
         renderAdminOrders();
+        renderAdminChat();
       } else {
         alert("የተሳሳተ የይለፍ ቃል / Wrong password");
       }
@@ -594,9 +748,11 @@
     function switchAdminTab(tab) {
       document.getElementById("adminTabProducts").style.display = tab === "products" ? "block" : "none";
       document.getElementById("adminTabOrders").style.display = tab === "orders" ? "block" : "none";
+      document.getElementById("adminTabChat").style.display = tab === "chat" ? "block" : "none";
       document.getElementById("adminTabSettings").style.display = tab === "settings" ? "block" : "none";
       if (tab === "products") renderAdminProducts();
       if (tab === "orders") renderAdminOrders();
+      if (tab === "chat") renderAdminChat();
     }
 
     function saveProduct(e) {
@@ -704,8 +860,11 @@
     }
 
     function saveSettings() {
-      const pin = document.getElementById("cfgAdminPin").value.trim() || "1234";
-      localStorage.setItem("guadaye_pin", pin);
+      const newPass = document.getElementById("cfgAdminPin").value.trim();
+      if (newPass) {
+        localStorage.setItem("guadaye_admin_pass", newPass);
+        document.getElementById("cfgAdminPin").value = "";
+      }
       alert("ቅንብሩ ተቀምጧል!");
     }
 
@@ -715,6 +874,7 @@
 
     renderFilters();
     renderProducts();
+    checkSecretAdminAccess();
   </script>
 </body>
 </html>
