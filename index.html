@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b260f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ጓዳዬ">
 <title>ጓዳዬ - የኪችን ዕቃዎች መሸጫ (Guadaye Kitchenware)</title>
+<link id="pwaManifestLink" rel="manifest" href="">
 <style>
 :root{
   --espresso:#381c0a;
@@ -12,7 +16,6 @@
   --wood-warm:#b67844;
   --gold:#e0b078;
   --cream-bg:#f7efe4;
-  --sand:#efe2d1;
   --card:#fffdf9;
   --ink:#261307;
   --muted:#6b4e38;
@@ -35,7 +38,6 @@ body{
   100%{background-position:0% 50%}
 }
 
-/* Top Announcement Bar */
 .topbar{
   background:linear-gradient(120deg,var(--espresso),var(--wood-dark),#5a3115);
   color:#fff8ee;
@@ -48,9 +50,8 @@ body{
 }
 .topbar a{color:#ffe4be;text-decoration:none;font-weight:700}
 
-/* Sticky Navigation Header */
 header{
-  background:rgba(255,253,249,.94);
+  background:rgba(255,253,249,.95);
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
   position:sticky;
@@ -68,7 +69,7 @@ header{
   display:flex;align-items:center;justify-content:center;
   font-size:1.15rem;box-shadow:0 3px 8px rgba(56,28,10,.22);
 }
-.brand-name{font-size:1.25rem;font-weight:900;color:var(--wood-dark);letter-spacing:.2px}
+.brand-name{font-size:1.25rem;font-weight:900;color:var(--wood-dark)}
 .brand-name span{font-weight:700;color:var(--wood-mid);margin-left:4px}
 
 .hbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -76,33 +77,27 @@ button,input,textarea{font-family:inherit;font-size:.94rem}
 .btn{
   border:none;border-radius:999px;padding:8px 14px;font-weight:700;
   cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
-  transition:transform .14s ease,box-shadow .14s ease,background .15s ease;
+  transition:transform .14s ease,box-shadow .14s ease;
 }
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:scale(.98)}
 .btn-pill{background:var(--card);color:var(--wood-dark);border:1.5px solid var(--line)}
-.btn-pill:hover{border-color:var(--wood-warm)}
 .btn-brown{background:var(--wood-dark);color:#fff;box-shadow:0 3px 10px rgba(75,38,15,.22)}
 .btn-wood{background:linear-gradient(135deg,var(--wood-mid),var(--wood-dark));color:#fff}
 .btn-green{background:linear-gradient(135deg,#2a7331,var(--green));color:#fff}
 .btn-sq{border-radius:10px}
 .btn-sm{padding:6px 10px;font-size:.82rem}
 
-/* Search Input Row */
 .search-box{
   margin-top:11px;
   display:flex;align-items:center;gap:8px;
   background:#fff;border:1.5px solid var(--line);border-radius:12px;
-  padding:8px 13px;box-shadow:inset 0 1px 3px rgba(56,28,10,.05);
+  padding:8px 13px;
 }
-.search-box input{
-  width:100%;border:none;outline:none;background:transparent;color:var(--ink);font-size:.94rem;
-}
+.search-box input{width:100%;border:none;outline:none;background:transparent;color:var(--ink)}
 
-/* Main Container */
 .wrap{max-width:1080px;margin:18px auto;padding:0 14px 48px}
 
-/* Hero Banner Card matching screenshot */
 .hero{
   background:linear-gradient(180deg,#f7efe3 0%,#efe1ce 100%);
   border:1.5px solid var(--line);
@@ -119,88 +114,46 @@ button,input,textarea{font-family:inherit;font-size:.94rem}
   padding:6px 14px;border-radius:999px;margin-bottom:12px;
 }
 .hero-dot{width:8px;height:8px;border-radius:50%;background:var(--wood-mid)}
-.hero h2{
-  font-size:1.68rem;line-height:1.28;color:var(--wood-dark);
-  max-width:640px;margin:0 auto 10px;font-weight:900;
-}
-.hero p{
-  color:var(--muted);max-width:640px;margin:0 auto 16px;font-size:.95rem;
-}
-.hero-actions{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px;
-}
+.hero h2{font-size:1.68rem;line-height:1.28;color:var(--wood-dark);max-width:640px;margin:0 auto 10px;font-weight:900}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 16px;font-size:.95rem}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
 
-/* Framed Kitchen Showcase Photo inside Hero */
 .hero-frame-outer{
-  max-width:760px;margin:0 auto;
-  padding:10px;border-radius:18px;
-  background:#fffdf9;border:1.5px solid var(--line);
-  box-shadow:0 8px 22px rgba(56,28,10,.12);
+  max-width:760px;margin:0 auto;padding:10px;border-radius:18px;
+  background:#fffdf9;border:1.5px solid var(--line);box-shadow:0 8px 22px rgba(56,28,10,.12);
 }
-.hero-frame-inner{
-  position:relative;border-radius:12px;overflow:hidden;
-  border:2px solid var(--wood-warm);background:#efe3d2;
-}
+.hero-frame-inner{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--wood-warm);background:#efe3d2}
 .hero-frame-inner img{width:100%;max-height:340px;object-fit:cover;display:block}
 
-/* Section Title */
-.sec-head{
-  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
-  gap:8px;margin-bottom:14px;
-}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
 .sec-head h3{font-size:1.25rem;color:var(--wood-dark);font-weight:900}
 
-/* Products Grid & Framed Cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
 .card{
-  background:var(--card);
-  border:1.5px solid var(--line);
-  border-radius:18px;
-  overflow:hidden;
-  display:flex;flex-direction:column;
-  box-shadow:0 6px 18px rgba(56,28,10,.08);
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(56,28,10,.08);
   transition:transform .16s ease,box-shadow .16s ease;
 }
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(56,28,10,.14)}
-
-.pframe-wrap{
-  padding:10px;
-  background:linear-gradient(145deg,#f4e8d7,#e4cfb2);
-  border-bottom:1.5px solid var(--line);
-}
+.pframe-wrap{padding:10px;background:linear-gradient(145deg,#f4e8d7,#e4cfb2);border-bottom:1.5px solid var(--line)}
 .pframe{
   position:relative;height:190px;border-radius:12px;overflow:hidden;
-  border:2.5px solid var(--wood-dark);
-  box-shadow:inset 0 0 0 2px rgba(224,176,120,.55);
+  border:2.5px solid var(--wood-dark);box-shadow:inset 0 0 0 2px rgba(224,176,120,.55);
   background:#fbf6ef;display:flex;align-items:center;justify-content:center;
 }
 .pframe img{width:100%;height:100%;object-fit:cover;cursor:pointer}
-.navp{
-  position:absolute;top:50%;transform:translateY(-50%);
-  background:rgba(56,28,10,.76);color:#fff;border:none;border-radius:50%;
-  width:28px;height:28px;cursor:pointer;font-weight:800;
-}
+.navp{position:absolute;top:50%;transform:translateY(-50%);background:rgba(56,28,10,.76);color:#fff;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-weight:800}
 .prev{left:7px}.next{right:7px}
-.pbadge{
-  position:absolute;bottom:7px;right:8px;
-  background:rgba(56,28,10,.78);color:#fff;font-size:.73rem;font-weight:700;
-  padding:2px 8px;border-radius:999px;
-}
-
+.pbadge{position:absolute;bottom:7px;right:8px;background:rgba(56,28,10,.78);color:#fff;font-size:.73rem;font-weight:700;padding:2px 8px;border-radius:999px}
 .cbody{padding:15px 16px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .ptitle{font-size:1.12rem;font-weight:800;color:var(--wood-dark);line-height:1.35}
 .pdesc{font-size:.88rem;color:var(--muted);margin-top:5px}
 .cfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px}
 .price{font-size:1.15rem;font-weight:900;color:var(--wood-dark)}
 
-/* Dark Brown Footer matching screenshot */
 footer{
   background:linear-gradient(180deg,var(--wood-dark),var(--espresso));
-  color:#fff8ee;
-  border-radius:22px 22px 0 0;
-  padding:28px 18px 24px;
-  margin-top:28px;
-  box-shadow:0 -6px 24px rgba(38,19,7,.16);
+  color:#fff8ee;border-radius:22px 22px 0 0;padding:28px 18px 24px;margin-top:28px;
 }
 .fwrap{max-width:1080px;margin:auto}
 .fbrand{font-size:1.35rem;font-weight:900;margin-bottom:8px}
@@ -210,33 +163,18 @@ footer{
 .fline a{color:#fff8ee;text-decoration:none}
 .fdivider{border:none;border-top:1px solid rgba(255,230,196,.22);margin:18px 0 14px}
 .fbottom{text-align:center;font-size:.86rem;color:#e6d0b4}
-.fadmin-link{
-  display:inline-block;margin-top:8px;color:#ffe6c4;font-weight:700;
-  text-decoration:underline;cursor:pointer;background:none;border:none;
-}
+.fadmin-link{display:inline-block;margin-top:8px;color:#ffe6c4;font-weight:700;text-decoration:underline;cursor:pointer;background:none;border:none}
 
-/* Gallery Thumbs & Password Show */
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.thumb-box{
-  position:relative;width:72px;height:72px;border-radius:9px;
-  border:2px solid var(--wood-dark);padding:2px;background:#fff;
-}
+.thumb-box{position:relative;width:72px;height:72px;border-radius:9px;border:2px solid var(--wood-dark);padding:2px;background:#fff}
 .thumb-box img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-.thumb-del{
-  position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;
-  background:var(--wood-dark);color:#fff;border:none;font-size:11px;cursor:pointer;
-}
+.thumb-del{position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;background:var(--wood-dark);color:#fff;border:none;font-size:11px;cursor:pointer}
 .pass-wrap{display:flex;gap:6px;align-items:center}
 .pass-wrap input{flex:1}
 
-/* Modals */
 .modal{position:fixed;inset:0;background:rgba(24,12,4,.62);display:none;align-items:center;justify-content:center;padding:12px;z-index:60}
 .modal.open{display:flex}
-.box{
-  width:100%;max-width:620px;max-height:90vh;overflow-y:auto;
-  padding:18px;background:var(--card);border:1.5px solid var(--line);
-  border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.32);
-}
+.box{width:100%;max-width:620px;max-height:90vh;overflow-y:auto;padding:18px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.32)}
 .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:9px}
 .mhead h3{color:var(--wood-dark)}
 .fg{margin-bottom:11px}
@@ -263,6 +201,7 @@ footer{
         <div class="brand-name" id="brandTitle">ጓዳዬ <span>Guadaye</span></div>
       </div>
       <div class="hbtns">
+        <button class="btn btn-pill btn-sm" id="installBtn" style="display:none" onclick="installApp()">📲 Install App</button>
         <button class="btn btn-pill" id="langBtn" onclick="swapLang()">English</button>
         <button class="btn btn-pill" onclick="openChat()">💬 <span id="chatBtnTxt">ቻት</span></button>
         <button class="btn btn-pill" id="admTopBtn" style="display:none" onclick="openAdm()">🔒 <span id="admBtnTxt">አድሚን</span></button>
@@ -333,7 +272,6 @@ footer{
   </div>
 </footer>
 
-<!-- Photo Lightbox Modal -->
 <div class="modal" id="photoMod" onclick="if(event.target===this)closeMod('photoMod')">
   <div class="box" style="max-width:520px;text-align:center">
     <div class="mhead"><h3 id="photoTitle">የምርት ፎቶ</h3><button class="btn btn-pill btn-sm" onclick="closeMod('photoMod')">✕</button></div>
@@ -341,7 +279,6 @@ footer{
   </div>
 </div>
 
-<!-- Chat Modal -->
 <div class="modal" id="chatMod">
   <div class="box">
     <div class="mhead"><h3>ቀጥታ ቻት / Live Chat</h3><button class="btn btn-pill btn-sm" onclick="closeMod('chatMod')">✕</button></div>
@@ -358,7 +295,6 @@ footer{
   </div>
 </div>
 
-<!-- Cart Modal -->
 <div class="modal" id="cartMod">
   <div class="box">
     <div class="mhead"><h3>ቅርጫት (Cash on Delivery)</h3><button class="btn btn-pill btn-sm" onclick="closeMod('cartMod')">✕</button></div>
@@ -374,7 +310,6 @@ footer{
   </div>
 </div>
 
-<!-- Admin Modal -->
 <div class="modal" id="admMod">
   <div class="box">
     <div class="mhead"><h3>Admin — ጓዳዬ (Guadaye)</h3><button class="btn btn-pill btn-sm" onclick="closeMod('admMod')">✕</button></div>
@@ -387,6 +322,7 @@ footer{
             <button type="button" class="btn btn-pill btn-sq" id="showPassBtn" onclick="togglePass()">👁 Show</button>
           </div>
         </div>
+        <p id="lockNotice" style="font-size:.82rem;color:#9b2c2c;margin-bottom:8px"></p>
         <button class="btn btn-wood btn-sq" style="width:100%;justify-content:center" type="submit">ግባ / Login</button>
       </form>
     </div>
@@ -396,14 +332,14 @@ footer{
         <button class="btn btn-wood btn-sm btn-sq" onclick="showTab('p')">ምርቶች</button>
         <button class="btn btn-pill btn-sm btn-sq" onclick="showTab('o')">ትዕዛዞች</button>
         <button class="btn btn-pill btn-sm btn-sq" onclick="showTab('c')">ቻት</button>
-        <button class="btn btn-pill btn-sm btn-sq" onclick="showTab('s')">Supabase & ቅንብር</button>
-        <button class="btn btn-pill btn-sm btn-sq" onclick="admAuthed=false;openAdm()">ውጣ</button>
+        <button class="btn btn-pill btn-sm btn-sq" onclick="showTab('s')">ደህንነት & Supabase</button>
+        <button class="btn btn-pill btn-sm btn-sq" onclick="logoutAdm()">ውጣ</button>
       </div>
 
       <div id="tabP">
         <form onsubmit="addProd(event)">
-          <div class="fg"><label>ስም (አማርኛ)</label><input id="pAm" required placeholder="ለምሳሌ፡ የመስታወት የቅመም ማስቀመጫ ስብስብ"></div>
-          <div class="fg"><label>Name (English)</label><input id="pEn" required placeholder="e.g. Glass Spice Jar Set"></div>
+          <div class="fg"><label>ስም (አማርኛ)</label><input id="pAm" required placeholder="የምርት ስም በአማርኛ"></div>
+          <div class="fg"><label>Name (English)</label><input id="pEn" required placeholder="Product name in English"></div>
           <div class="fg"><label>ዋጋ (ብር)</label><input type="number" id="pPrice" required min="1" placeholder="1600"></div>
           <div class="fg">
             <label>ከጋለሪ ተጨማሪ ፎቶዎች ይምረጡ (Framed Gallery)</label>
@@ -427,6 +363,7 @@ footer{
       </div>
 
       <div id="tabS" style="display:none">
+        <div class="fg"><label>ምስጢራዊ የአድሚን URL ኮድ (Secret Admin Param)</label><input id="cfgSecret"></div>
         <div class="fg"><label>Supabase URL</label><input id="cfgUrl"></div>
         <div class="fg"><label>Supabase Key</label><input id="cfgKey"></div>
         <div class="fg">
@@ -448,10 +385,13 @@ footer{
 
 <script>
 const DEFAULT_PASS="464919zion";
+const DEFAULT_SECRET="guadaye";
 const DEFAULT_URL="https://uqdkbespccjrkxgeezpi.supabase.co";
 const DEFAULT_KEY="Sb_publishable_MXlQKluaVEoc6JJzngD2nA_GLmbnX2p";
 
-let lang="am", taps=0, admAuthed=false, activeCat="ALL", cart=[], draftPics=[], pIdx={};
+let lang="am", taps=0, activeCat="ALL", cart=[], draftPics=[], pIdx={}, failedAttempts=0, lockUntil=0;
+let admAuthed=localStorage.getItem("g_adm_session")==="1";
+
 let prods=JSON.parse(localStorage.getItem("g_prods")||"null")||[
   {id:"1",am:"የመስታወት የቅመም ማስቀመጫ ስብስብ",en:"Glass Spice Jar Set",cat:"storage",price:1600,desc:"ቅመማ ቅመሞችን፣ ቅቤ እና ሌሎች ዕቃዎችን በንጽህና ለማስቀመጥ የሚረዱ ጥራት ያሉ ጠርሙሶች።",pics:[]},
   {id:"2",am:"ስቴንለስ ስቲል የማብሰያ ድስት ስብስብ",en:"Stainless Steel Cookware Set",cat:"cook",price:3800,desc:"ሙቀት በእኩል የሚያሰራጭና ለዕለት ተዕለት ምግብ ዝግጅት ተስማሚ የኪችን ድስት።",pics:[]},
@@ -461,8 +401,14 @@ let ords=JSON.parse(localStorage.getItem("g_ords")||"[]");
 let chats=JSON.parse(localStorage.getItem("g_chats")||"[]");
 
 function getPass(){return localStorage.getItem("g_pass")||DEFAULT_PASS;}
+function getSecret(){return localStorage.getItem("g_secret")||DEFAULT_SECRET;}
 function getSupaUrl(){return (localStorage.getItem("g_supa_url")||DEFAULT_URL).replace(/\/+$/,"");}
 function getSupaKey(){return localStorage.getItem("g_supa_key")||DEFAULT_KEY;}
+
+async function hashText(str){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
 
 function save(){
   try{localStorage.setItem("g_prods",JSON.stringify(prods));}catch(e){alert("ፎቶ በጣም ትልቅ ነው፤ ያነሰ ፎቶ ይምረጡ።");}
@@ -579,7 +525,18 @@ function openAdm(){
   admLogin.style.display=admAuthed?"none":"block";
   admDash.style.display=admAuthed?"block":"none";
   admMod.classList.add("open");
-  if(admAuthed){cfgUrl.value=getSupaUrl();cfgKey.value=getSupaKey();drawAdmP();drawAdmO();drawChat("admChatList");}
+  if(admAuthed){
+    cfgSecret.value=getSecret();
+    cfgUrl.value=getSupaUrl();
+    cfgKey.value=getSupaKey();
+    drawAdmP();drawAdmO();drawChat("admChatList");
+  }
+}
+
+function logoutAdm(){
+  admAuthed=false;
+  localStorage.removeItem("g_adm_session");
+  openAdm();
 }
 
 function togglePass(){
@@ -593,10 +550,31 @@ function toggleCfgPass(){
   inp.type=inp.type==="password"?"text":"password";
 }
 
-function doLogin(e){
+async function doLogin(e){
   e.preventDefault();
-  if(admPass.value===getPass()){admAuthed=true;admPass.value="";admPass.type="password";showPassBtn.textContent="👁 Show";openAdm();}
-  else alert("የተሳሳተ Password / Wrong password");
+  const now=Date.now();
+  if(now<lockUntil){
+    const sec=Math.ceil((lockUntil-now)/1000);
+    lockNotice.textContent=`በጣም ብዙ የተሳሳቱ ሙከራዎች፤ ከ ${sec} ሰከንድ በኋላ እንደገና ይሞክሩ።`;
+    return;
+  }
+  const enteredHash=await hashText(admPass.value);
+  const expectedHash=await hashText(getPass());
+  if(enteredHash===expectedHash){
+    failedAttempts=0;lockUntil=0;lockNotice.textContent="";
+    admAuthed=true;localStorage.setItem("g_adm_session","1");
+    admPass.value="";admPass.type="password";showPassBtn.textContent="👁 Show";
+    openAdm();
+  }else{
+    failedAttempts++;
+    if(failedAttempts>=3){
+      lockUntil=Date.now()+60000;
+      failedAttempts=0;
+      lockNotice.textContent="3 ጊዜ ስለተሳሳተ ለ 60 ሰከንድ ተቆልፏል።";
+    }else{
+      lockNotice.textContent=`የተሳሳተ Password (${failedAttempts}/3)`;
+    }
+  }
 }
 
 function showTab(t){
@@ -635,11 +613,13 @@ function drawAdmO(){
 }
 
 function saveSupa(){
+  const sec=(cfgSecret.value||"").trim()||DEFAULT_SECRET;
+  localStorage.setItem("g_secret",sec);
   localStorage.setItem("g_supa_url",cfgUrl.value.trim()||DEFAULT_URL);
   localStorage.setItem("g_supa_key",cfgKey.value.trim()||DEFAULT_KEY);
   const np=cfgNewPass.value.trim();
   if(np){localStorage.setItem("g_pass",np);cfgNewPass.value="";}
-  supaMsg.textContent="✅ ቅንብር ተቀምጧል።";
+  supaMsg.textContent="✅ የደህንነት እና Supabase ቅንብር ተቀምጧል።";
 }
 
 async function syncSupa(){
@@ -673,10 +653,53 @@ async function syncSupa(){
   }
 }
 
+/* PWA Manifest & Install Prompt */
+let deferredInstallPrompt=null;
+function setupPwa(){
+  const iconSvg="data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192'><rect width='192' height='192' rx='36' fill='#4b260f'/><text x='96' y='118' text-anchor='middle' font-size='78' fill='#fff8ee'>ጓ</text></svg>`);
+  const manifest={
+    name:"ጓዳዬ - Guadaye Kitchenware",
+    short_name:"ጓዳዬ",
+    start_url:"./",
+    display:"standalone",
+    background_color:"#f7efe4",
+    theme_color:"#4b260f",
+    icons:[{src:iconSvg,sizes:"192x192",type:"image/svg+xml"}]
+  };
+  const blob=new Blob([JSON.stringify(manifest)],{type:"application/json"});
+  document.getElementById("pwaManifestLink").href=URL.createObjectURL(blob);
+
+  if("serviceWorker" in navigator){
+    const swCode=`const CACHE='guadaye-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./'])));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>r)));});`;
+    const swBlob=new Blob([swCode],{type:"application/javascript"});
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
+  }
+}
+
+window.addEventListener("beforeinstallprompt",(e)=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  document.getElementById("installBtn").style.display="inline-flex";
+});
+
+async function installApp(){
+  if(!deferredInstallPrompt){
+    alert("በ Chrome ምናሌ (⋮) ውስጥ 'Add to Home screen' ወይም 'Install app' የሚለውን ተጭነው ይጫኑት።");
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  document.getElementById("installBtn").style.display="none";
+}
+
 function closeMod(id){document.getElementById(id).classList.remove("open");}
 
+setupPwa();
 render();
-if(new URLSearchParams(location.search).get("admin")==="guadaye"){revealAdmin();openAdm();}
+const paramAdmin=new URLSearchParams(location.search).get("admin");
+if(paramAdmin===getSecret() || admAuthed){revealAdmin();}
+if(paramAdmin===getSecret()){openAdm();}
 </script>
 </body>
 </html>
