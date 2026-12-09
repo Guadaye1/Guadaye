@@ -3,88 +3,243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guadaye</title>
+<title>ጓዳዬ — Guadaye</title>
 <style>
+:root{
+  --wood-deep:#2d1608;
+  --wood-dark:#4a2711;
+  --wood-mid:#7b4825;
+  --wood-warm:#b87946;
+  --gold:#dfb079;
+  --cream:#fbf6ef;
+  --card:#fffdf9;
+  --ink:#261409;
+  --muted:#6b4e38;
+  --line:#e2cfb7;
+  --green:#236129;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;color:#2c1a0e;min-height:100vh;background:linear-gradient(-45deg,#fbf6ef,#ebd3b3,#cf9d6c,#f5e8d6,#b67c49);background-size:350% 350%;animation:bgMove 14s ease infinite}
-@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-header{background:linear-gradient(120deg,#3d210f,#7a4928,#5c351b);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20}
-.hwrap{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:1.4rem;cursor:pointer;user-select:none}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
+body{
+  font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(223,176,121,.28), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(123,72,37,.24), transparent 45%),
+    linear-gradient(-45deg,#fbf6ef,#f2e1c9,#d9ad7c,#f7ecdc,#c28952);
+  background-size:380% 380%;
+  animation:guadayeBg 15s ease infinite;
+}
+@keyframes guadayeBg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Header & Graphic Banner */
+header{
+  background:linear-gradient(125deg,var(--wood-deep),var(--wood-dark),var(--wood-mid),#5e3418);
+  background-size:280% 280%;
+  animation:guadayeBg 13s ease infinite;
+  color:#fff;
+  padding:15px 16px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  box-shadow:0 6px 20px rgba(45,22,8,.28);
+  border-bottom:2px solid rgba(223,176,121,.45);
+}
+.hwrap{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.brand-row{display:flex;align-items:center;gap:11px}
+.logo-frame{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(145deg,var(--gold),var(--wood-warm));
+  padding:2px;box-shadow:0 3px 10px rgba(0,0,0,.3);flex-shrink:0;
+}
+.logo-inner{
+  width:100%;height:100%;border-radius:10px;
+  background:var(--wood-deep);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1.25rem;color:var(--gold);
+}
+h1{font-size:1.42rem;cursor:pointer;user-select:none;letter-spacing:.3px}
+.sub{font-size:.82rem;color:#f5e5cf;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
 button,input,textarea{font-family:inherit;font-size:.95rem}
-.btn{border:none;border-radius:8px;padding:8px 13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
-.b-cream{background:#fbf6ef;color:#3d210f}
-.b-wood{background:#7a4928;color:#fff}
-.b-dark{background:#2c1a0e;color:#fff}
-.b-green{background:#256029;color:#fff}
-.b-out{background:#fffdf9;color:#3d210f;border:1px solid #7a4928}
-.wrap{max-width:1100px;margin:18px auto;padding:0 14px 50px}
-.hero,.card,.box{background:rgba(255,253,249,.94);border:1px solid #e3d3c0;border-radius:12px}
-.hero{padding:16px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{overflow:hidden;display:flex;flex-direction:column}
-.pic{position:relative;height:180px;background:#efe3d2;display:flex;align-items:center;justify-content:center}
-.pic img{width:100%;height:100%;object-fit:cover}
-.navp{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer}
-.prev{left:6px}.next{right:6px}
-.cbody{padding:12px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.price{font-weight:800;color:#4a2c18}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
+.btn{
+  border:none;border-radius:9px;padding:8px 13px;font-weight:700;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:5px;
+  transition:transform .14s ease,box-shadow .14s ease,opacity .14s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(45,22,8,.16)}
+.btn:active{transform:scale(.98)}
+.b-cream{background:var(--cream);color:var(--wood-dark)}
+.b-wood{background:linear-gradient(135deg,var(--wood-mid),var(--wood-dark));color:#fff}
+.b-dark{background:var(--wood-deep);color:#fff;border:1px solid rgba(223,176,121,.35)}
+.b-green{background:linear-gradient(135deg,#2b7532,var(--green));color:#fff}
+.b-out{background:rgba(255,253,249,.86);color:var(--wood-dark);border:1.5px solid var(--wood-warm)}
+.b-sm{padding:5px 9px;font-size:.82rem;border-radius:7px}
+
+.wrap{max-width:1120px;margin:20px auto;padding:0 14px 60px}
+
+/* Framed Hero Card */
+.hero{
+  position:relative;
+  background:rgba(255,253,249,.95);
+  border:2px solid var(--wood-warm);
+  outline:4px solid rgba(223,176,121,.26);
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:20px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;
+  box-shadow:0 10px 24px rgba(74,39,17,.12);
+}
+.hero h2{color:var(--wood-dark);font-size:1.34rem;margin-bottom:5px}
+.hero p{color:var(--muted);max-width:650px;font-size:.94rem}
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:#f4e6d2;color:var(--wood-dark);border:1px solid var(--line);margin-bottom:8px;
+}
+
+/* Product Grid & Photo Frame */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+.card{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 6px 16px rgba(74,39,17,.1);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(74,39,17,.16)}
+
+.photo-mat{
+  padding:10px;
+  background:linear-gradient(145deg,#ead3b5,#d5b084);
+  border-bottom:2px solid var(--wood-warm);
+}
+.photo-frame{
+  position:relative;
+  height:184px;
+  border-radius:11px;
+  border:3px solid var(--wood-dark);
+  box-shadow:inset 0 0 0 2px var(--gold),0 4px 10px rgba(0,0,0,.18);
+  background:#fbf6ef;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.navp{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(45,22,8,.74);color:var(--gold);border:1px solid rgba(223,176,121,.45);
+  border-radius:50%;width:30px;height:30px;cursor:pointer;font-weight:900;
+}
+.prev{left:7px}.next{right:7px}
+.pcount{
+  position:absolute;bottom:7px;right:8px;
+  background:rgba(45,22,8,.78);color:#fff;font-size:.73rem;font-weight:700;
+  padding:2px 8px;border-radius:999px;
+}
+
+.cbody{padding:13px 14px 15px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.ptitle{font-size:1.06rem;font-weight:800;color:var(--wood-dark)}
+.pdesc{font-size:.86rem;color:var(--muted);margin-top:3px}
+.price{font-size:1.1rem;font-weight:900;color:var(--wood-dark)}
+
+/* Gallery Preview Frames in Admin */
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumb-frame{
+  position:relative;width:72px;height:72px;border-radius:9px;
+  border:2px solid var(--wood-mid);padding:2px;background:#f3e4cf;
+}
+.thumb-frame img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.thumb-rm{
+  position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;
+  background:var(--wood-deep);color:#fff;border:1px solid var(--gold);font-size:11px;cursor:pointer;
+}
+
+/* Password Input with Show/Hide Button */
+.pass-wrap{display:flex;gap:6px;align-items:center}
+.pass-wrap input{flex:1}
+
+/* Modals */
+.modal{position:fixed;inset:0;background:rgba(24,12,4,.66);display:none;align-items:center;justify-content:center;padding:12px;z-index:60}
 .modal.open{display:flex}
-.box{width:100%;max-width:600px;max-height:90vh;overflow-y:auto;padding:18px;background:#fffdf9}
-.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #e3d3c0;padding-bottom:8px}
-.fg{margin-bottom:10px}
-.fg label{display:block;font-weight:700;font-size:.86rem;margin-bottom:4px}
-.fg input,.fg textarea{width:100%;padding:8px 10px;border:1px solid #c6ae92;border-radius:8px;background:#fff}
-.item{border:1px solid #e3d3c0;background:#fbf6ef;border-radius:8px;padding:9px;margin-bottom:8px}
+.box{
+  width:100%;max-width:620px;max-height:90vh;overflow-y:auto;
+  padding:18px;background:var(--card);
+  border:2px solid var(--wood-warm);border-radius:16px;
+  box-shadow:0 16px 36px rgba(0,0,0,.35);
+}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1.5px solid var(--line);padding-bottom:9px}
+.mhead h3{color:var(--wood-dark)}
+.fg{margin-bottom:11px}
+.fg label{display:block;font-weight:700;font-size:.86rem;margin-bottom:4px;color:var(--wood-dark)}
+.fg input,.fg textarea{width:100%;padding:9px 11px;border:1.5px solid #c9af90;border-radius:9px;background:#fff}
+.item{border:1px solid var(--line);background:var(--cream);border-radius:10px;padding:10px;margin-bottom:8px}
 .chatlist{max-height:220px;overflow-y:auto;margin-bottom:10px}
-.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #c6ae92}
+.lightbox-img{width:100%;max-height:68vh;object-fit:contain;border-radius:10px;border:3px solid var(--wood-dark);background:#f5eadb}
 </style>
 </head>
 <body>
 <header>
   <div class="hwrap">
-    <div>
-      <h1 id="title" onclick="tapTitle()">ጓዳዬ — Guadaye</h1>
-      <small id="sub">የኪችን ዕቃዎች መሸጫ • 0983474897 • @Guadayeshop</small>
+    <div class="brand-row">
+      <div class="logo-frame"><div class="logo-inner">ጓ</div></div>
+      <div>
+        <h1 id="title" onclick="tapTitle()">ጓዳዬ — Guadaye</h1>
+        <div class="sub" id="sub">የኪችን ዕቃዎች መሸጫ • 0983474897 • @Guadayeshop</div>
+      </div>
     </div>
     <div class="btns">
       <button class="btn b-cream" id="langBtn" onclick="swapLang()">English</button>
-      <button class="btn b-cream" onclick="openChat()">ቻት / Chat</button>
-      <button class="btn b-cream" onclick="openCart()"><span id="cartTxt">ቅርጫት</span> (<span id="ccount">0</span>)</button>
-      <button class="btn b-dark" id="admBtn" style="display:none" onclick="openAdm()">Admin</button>
+      <button class="btn b-cream" onclick="openChat()">💬 ቻት / Chat</button>
+      <button class="btn b-cream" onclick="openCart()">🛒 <span id="cartTxt">ቅርጫት</span> (<span id="ccount">0</span>)</button>
+      <button class="btn b-dark" id="admBtn" style="display:none" onclick="openAdm()">🔐 Admin</button>
     </div>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="hero">
+  <section class="hero">
     <div>
+      <div class="status-pill" id="syncBadge">⚡ Local + Supabase Ready</div>
       <h2 id="htitle">ጥራት ያላቸው የቤትና የኪችን ዕቃዎች</h2>
-      <p id="hdesc">Cash on Delivery — ዕቃው ሲደርስዎ ይክፈሉ ወይም በቴሌግራም/ዋትሳፕ/ስልክ ያነጋግሩን።</p>
+      <p id="hdesc">Cash on Delivery — ዕቃው ሲደርስዎ በጥሬ ገንዘብ ይክፈሉ ወይም በቀጥታ በቴሌግራም፣ በዋትሳፕ እና በስልክ ያነጋግሩን።</p>
     </div>
     <div class="btns">
       <a class="btn b-out" href="tel:0983474897">📞 0983474897</a>
-      <a class="btn b-out" href="https://t.me/Guadayeshop" target="_blank">✈️ @Guadayeshop</a>
-      <a class="btn b-out" href="https://wa.me/251983474897" target="_blank">💬 WhatsApp</a>
+      <a class="btn b-out" href="https://t.me/Guadayeshop" target="_blank" rel="noopener">✈️ @Guadayeshop</a>
+      <a class="btn b-out" href="https://wa.me/251983474897" target="_blank" rel="noopener">💬 WhatsApp</a>
     </div>
-  </div>
+  </section>
   <div class="grid" id="grid"></div>
+</div>
+
+<!-- Photo Lightbox Modal -->
+<div class="modal" id="photoMod" onclick="if(event.target===this)closeMod('photoMod')">
+  <div class="box" style="max-width:520px;text-align:center">
+    <div class="mhead"><h3 id="photoTitle">የምርት ፎቶ</h3><button class="btn b-out b-sm" onclick="closeMod('photoMod')">✕</button></div>
+    <img id="photoFull" class="lightbox-img" src="" alt="Product Photo">
+  </div>
 </div>
 
 <!-- Chat Modal -->
 <div class="modal" id="chatMod">
   <div class="box">
-    <div class="mhead"><h3>ቀጥታ ቻት / Live Chat</h3><button class="btn b-out" onclick="closeMod('chatMod')">✕</button></div>
+    <div class="mhead"><h3>ቀጥታ ቻት / Live Chat</h3><button class="btn b-out b-sm" onclick="closeMod('chatMod')">✕</button></div>
     <div class="chatlist" id="chatList"></div>
     <form onsubmit="sendChat(event,'customer')">
       <div class="fg"><label>ስም / Name</label><input id="cName" placeholder="ደንበኛ"></div>
       <div class="fg"><label>መልዕክት / Message</label><textarea id="cMsg" rows="2" required placeholder="መልዕክት ይጻፉ..."></textarea></div>
-      <button class="btn b-wood" type="submit">ላክ / Send</button>
-      <a class="btn b-out" href="https://t.me/Guadayeshop" target="_blank">Telegram</a>
-      <a class="btn b-out" href="https://wa.me/251983474897" target="_blank">WhatsApp</a>
+      <div class="btns">
+        <button class="btn b-wood" type="submit">ላክ / Send</button>
+        <a class="btn b-out" href="https://t.me/Guadayeshop" target="_blank" rel="noopener">✈️ Telegram</a>
+        <a class="btn b-out" href="https://wa.me/251983474897" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
     </form>
   </div>
 </div>
@@ -92,14 +247,14 @@ button,input,textarea{font-family:inherit;font-size:.95rem}
 <!-- Cart Modal -->
 <div class="modal" id="cartMod">
   <div class="box">
-    <div class="mhead"><h3>ቅርጫት (Cash on Delivery)</h3><button class="btn b-out" onclick="closeMod('cartMod')">✕</button></div>
+    <div class="mhead"><h3>ቅርጫት (Cash on Delivery)</h3><button class="btn b-out b-sm" onclick="closeMod('cartMod')">✕</button></div>
     <div id="cartItems"></div>
-    <div class="item" id="cartSum">ድምር፦ 0 ብር</div>
+    <div class="item" id="cartSum" style="font-weight:800">ድምር፦ 0 ብር</div>
     <form onsubmit="makeOrder(event)">
-      <div class="fg"><label>ሙሉ ስም</label><input id="oName" required></div>
+      <div class="fg"><label>ሙሉ ስም</label><input id="oName" required placeholder="ስምዎን ያስገቡ"></div>
       <div class="fg"><label>ስልክ</label><input id="oPhone" required placeholder="09..."></div>
-      <div class="fg"><label>አድራሻ</label><textarea id="oAddr" rows="2" required></textarea></div>
-      <button class="btn b-green" style="width:100%" type="submit">ትዕዛዝ አስገባ (Cash on Delivery)</button>
+      <div class="fg"><label>አድራሻ</label><textarea id="oAddr" rows="2" required placeholder="ከተማ፣ ክፍለ ከተማ / ሰፈር"></textarea></div>
+      <button class="btn b-green" style="width:100%;justify-content:center" type="submit">ትዕዛዝ አስገባ (Cash on Delivery)</button>
     </form>
     <div id="ordLinks" class="btns" style="margin-top:10px"></div>
   </div>
@@ -108,32 +263,46 @@ button,input,textarea{font-family:inherit;font-size:.95rem}
 <!-- Admin Modal -->
 <div class="modal" id="admMod">
   <div class="box">
-    <div class="mhead"><h3>Admin — Guadaye</h3><button class="btn b-out" onclick="closeMod('admMod')">✕</button></div>
+    <div class="mhead"><h3>Admin — ጓዳዬ (Guadaye)</h3><button class="btn b-out b-sm" onclick="closeMod('admMod')">✕</button></div>
     <div id="admLogin">
       <form onsubmit="doLogin(event)">
-        <div class="fg"><label>Password</label><input type="password" id="admPass" required></div>
-        <button class="btn b-wood" style="width:100%" type="submit">Login</button>
+        <div class="fg">
+          <label>Admin Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="admPass" required placeholder="Password ያስገቡ">
+            <button type="button" class="btn b-out" id="togglePassBtn" onclick="togglePassVisibility()">👁 Show</button>
+          </div>
+        </div>
+        <button class="btn b-wood" style="width:100%;justify-content:center" type="submit">ግባ / Login</button>
       </form>
     </div>
     <div id="admDash" style="display:none">
       <div class="btns" style="margin-bottom:12px">
-        <button class="btn b-wood" onclick="showTab('p')">ምርቶች</button>
-        <button class="btn b-out" onclick="showTab('o')">ትዕዛዞች</button>
-        <button class="btn b-out" onclick="showTab('c')">ቻት</button>
-        <button class="btn b-out" onclick="admAuthed=false;openAdm()">ውጣ</button>
+        <button class="btn b-wood b-sm" onclick="showTab('p')">ምርቶች</button>
+        <button class="btn b-out b-sm" onclick="showTab('o')">ትዕዛዞች</button>
+        <button class="btn b-out b-sm" onclick="showTab('c')">ቻት</button>
+        <button class="btn b-out b-sm" onclick="showTab('s')">Supabase & ቅንብር</button>
+        <button class="btn b-out b-sm" onclick="admAuthed=false;openAdm()">ውጣ</button>
       </div>
+
       <div id="tabP">
         <form onsubmit="addProd(event)">
-          <div class="fg"><label>ስም (አማርኛ)</label><input id="pAm" required></div>
-          <div class="fg"><label>Name (English)</label><input id="pEn" required></div>
-          <div class="fg"><label>ዋጋ (ብር)</label><input type="number" id="pPrice" required min="1"></div>
-          <div class="fg"><label>ከጋለሪ ፎቶዎች ምረጥ (Multiple)</label><input type="file" accept="image/*" multiple onchange="pickPhotos(event)"><div class="thumbs" id="thumbs"></div></div>
-          <div class="fg"><label>መግለጫ</label><textarea id="pDesc" rows="2"></textarea></div>
+          <div class="fg"><label>ስም (አማርኛ)</label><input id="pAm" required placeholder="የምርት ስም በአማርኛ"></div>
+          <div class="fg"><label>Name (English)</label><input id="pEn" required placeholder="Product name in English"></div>
+          <div class="fg"><label>ዋጋ (ብር)</label><input type="number" id="pPrice" required min="1" placeholder="1200"></div>
+          <div class="fg">
+            <label>ከጋለሪ ፎቶዎች ምረጥ (Framed Gallery)</label>
+            <input type="file" accept="image/*" multiple onchange="pickPhotos(event)">
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="fg"><label>መግለጫ</label><textarea id="pDesc" rows="2" placeholder="ስለ ምርቱ አጭር መግለጫ"></textarea></div>
           <button class="btn b-green" type="submit">ጨምር / Save</button>
         </form>
-        <div id="admProdList" style="margin-top:12px"></div>
+        <div id="admProdList" style="margin-top:14px"></div>
       </div>
+
       <div id="tabO" style="display:none"><div id="admOrdList"></div></div>
+
       <div id="tabC" style="display:none">
         <div class="chatlist" id="admChatList"></div>
         <form onsubmit="sendChat(event,'admin')">
@@ -141,12 +310,32 @@ button,input,textarea{font-family:inherit;font-size:.95rem}
           <button class="btn b-wood" type="submit">መልስ ላክ</button>
         </form>
       </div>
+
+      <div id="tabS" style="display:none">
+        <div class="fg"><label>Supabase URL</label><input id="cfgUrl"></div>
+        <div class="fg"><label>Supabase Key</label><input id="cfgKey"></div>
+        <div class="fg">
+          <label>አዲስ Admin Password (አማራጭ)</label>
+          <div class="pass-wrap">
+            <input type="password" id="cfgNewPass" placeholder="አዲስ password ለመቀየር">
+            <button type="button" class="btn b-out b-sm" onclick="toggleCfgPass()">👁</button>
+          </div>
+        </div>
+        <div class="btns">
+          <button class="btn b-wood" type="button" onclick="saveSupaConfig()">ቅንብር አስቀምጥ</button>
+          <button class="btn b-green" type="button" onclick="syncToSupabase()">Supabase አገናኝ / Sync</button>
+        </div>
+        <p id="supaStatus" style="margin-top:10px;font-size:.86rem;color:var(--muted)"></p>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-const PASS="464919zion";
+const DEFAULT_PASS="464919zion";
+const DEFAULT_URL="https://uqdkbespccjrkxgeezpi.supabase.co";
+const DEFAULT_KEY="Sb_publishable_MXlQKluaVEoc6JJzngD2nA_GLmbnX2p";
+
 let lang="am", taps=0, admAuthed=false, cart=[], draftPics=[], pIdx={};
 let prods=JSON.parse(localStorage.getItem("g_prods")||"null")||[
   {id:"1",am:"የእንጨት ማማሰያ ስብስብ",en:"Wooden Spoon Set",price:950,desc:"ጥራት ያለው የእንጨት ማማሰያ",pics:[]},
@@ -156,45 +345,80 @@ let prods=JSON.parse(localStorage.getItem("g_prods")||"null")||[
 let ords=JSON.parse(localStorage.getItem("g_ords")||"[]");
 let chats=JSON.parse(localStorage.getItem("g_chats")||"[]");
 
+function getPass(){return localStorage.getItem("g_pass")||DEFAULT_PASS;}
+function getSupaUrl(){return (localStorage.getItem("g_supa_url")||DEFAULT_URL).replace(/\/+$/,"");}
+function getSupaKey(){return localStorage.getItem("g_supa_key")||DEFAULT_KEY;}
+
 function save(){
   try{localStorage.setItem("g_prods",JSON.stringify(prods));}catch(e){alert("ፎቶ በጣም ትልቅ ነው፤ ያነሰ ፎቶ ይምረጡ።");}
   localStorage.setItem("g_ords",JSON.stringify(ords));
   localStorage.setItem("g_chats",JSON.stringify(chats));
 }
-function ph(t){return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><rect width='360' height='220' fill='#efe3d2'/><text x='180' y='115' text-anchor='middle' font-size='18' fill='#4a2c18'>${t.slice(0,20)}</text></svg>`);}
+
+function ph(t){return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><rect width='360' height='220' fill='#f6ead9'/><rect x='14' y='14' width='332' height='192' rx='12' fill='none' stroke='#7b4825' stroke-width='3' stroke-dasharray='7 5'/><text x='180' y='115' text-anchor='middle' font-size='18' fill='#4a2711'>${t.slice(0,20)}</text></svg>`);}
 
 function render(){
   document.getElementById("grid").innerHTML=prods.map(p=>{
     const name=lang==="am"?p.am:p.en;
     const list=p.pics&&p.pics.length?p.pics:[ph(name)];
     const i=(pIdx[p.id]||0)%list.length;
-    return `<div class="card"><div class="pic"><img src="${list[i]}">${list.length>1?`<button class="navp prev" onclick="chgPic('${p.id}',-1,${list.length})">‹</button><button class="navp next" onclick="chgPic('${p.id}',1,${list.length})">›</button>`:""}</div><div class="cbody"><div><strong>${name}</strong><p style="font-size:.86rem;color:#6e533f">${p.desc||""}</p></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="price">${Number(p.price).toLocaleString()} ${lang==="am"?"ብር":"ETB"}</span><button class="btn b-wood" onclick="addC('${p.id}')">${lang==="am"?"ጨምር":"Add"}</button></div></div></div>`;
+    return `
+      <article class="card">
+        <div class="photo-mat">
+          <div class="photo-frame">
+            <img src="${list[i]}" alt="${name}" onclick="openPhoto('${name.replace(/'/g,"\\'")}','${list[i]}')">
+            ${list.length>1?`<button class="navp prev" onclick="chgPic('${p.id}',-1,${list.length})">‹</button><button class="navp next" onclick="chgPic('${p.id}',1,${list.length})">›</button><span class="pcount">${i+1}/${list.length}</span>`:""}
+          </div>
+        </div>
+        <div class="cbody">
+          <div>
+            <div class="ptitle">${name}</div>
+            <p class="pdesc">${p.desc||""}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="price">${Number(p.price).toLocaleString()} ${lang==="am"?"ብር":"ETB"}</span>
+            <button class="btn b-wood" onclick="addC('${p.id}')">${lang==="am"?"ጨምር":"Add"}</button>
+          </div>
+        </div>
+      </article>`;
   }).join("");
 }
+
+function openPhoto(title,src){
+  document.getElementById("photoTitle").textContent=title;
+  document.getElementById("photoFull").src=src;
+  document.getElementById("photoMod").classList.add("open");
+}
+
 function chgPic(id,d,n){pIdx[id]=((pIdx[id]||0)+d+n)%n;render();}
+
 function swapLang(){
   lang=lang==="am"?"en":"am";
   langBtn.textContent=lang==="am"?"English":"አማርኛ";
   cartTxt.textContent=lang==="am"?"ቅርጫት":"Cart";
   htitle.textContent=lang==="am"?"ጥራት ያላቸው የቤትና የኪችን ዕቃዎች":"Quality Kitchenware";
-  hdesc.textContent=lang==="am"?"Cash on Delivery — ዕቃው ሲደርስዎ ይክፈሉ ወይም በቴሌግራም/ዋትሳፕ/ስልክ ያነጋግሩን።":"Pay Cash on Delivery or reach us on Telegram, WhatsApp, or Phone.";
+  hdesc.textContent=lang==="am"?"Cash on Delivery — ዕቃው ሲደርስዎ በጥሬ ገንዘብ ይክፈሉ ወይም በቀጥታ በቴሌግራም፣ በዋትሳፕ እና በስልክ ያነጋግሩን።":"Pay Cash on Delivery or reach us directly on Telegram, WhatsApp, or Phone.";
   render();
 }
+
 function addC(id){const p=prods.find(x=>x.id===id);if(!p)return;const f=cart.find(x=>x.id===id);if(f)f.q++;else cart.push({id:p.id,name:p.am,price:p.price,q:1});ccount.textContent=cart.reduce((a,b)=>a+b.q,0);}
+
 function openCart(){
-  cartItems.innerHTML=cart.length?cart.map((x,i)=>`<div class="item" style="display:flex;justify-content:space-between"><span>${x.name} (${x.q}x ${x.price})</span><button class="btn b-out" onclick="cart.splice(${i},1);ccount.textContent=cart.reduce((a,b)=>a+b.q,0);openCart()">✕</button></div>`).join(""):`<p>ቅርጫት ባዶ ነው</p>`;
+  cartItems.innerHTML=cart.length?cart.map((x,i)=>`<div class="item" style="display:flex;justify-content:space-between;align-items:center"><span>${x.name} (${x.q}x ${x.price.toLocaleString()})</span><button class="btn b-out b-sm" onclick="cart.splice(${i},1);ccount.textContent=cart.reduce((a,b)=>a+b.q,0);openCart()">✕</button></div>`).join(""):`<p style="margin-bottom:8px;color:var(--muted)">ቅርጫት ባዶ ነው</p>`;
   cartSum.textContent="ድምር፦ "+cart.reduce((a,b)=>a+b.price*b.q,0).toLocaleString()+" ብር";
   cartMod.classList.add("open");
 }
+
 function makeOrder(e){
   e.preventDefault();if(!cart.length)return;
   const total=cart.reduce((a,b)=>a+b.price*b.q,0);
   const o={id:"ORD"+Date.now().toString().slice(-5),name:oName.value,phone:oPhone.value,addr:oAddr.value,items:cart.map(x=>`${x.name} x${x.q}`).join(", "),total};
   ords.unshift(o);save();
   const txt=encodeURIComponent(`ጓዳዬ ትዕዛዝ ${o.id}\nስም:${o.name}\nስልክ:${o.phone}\nአድራሻ:${o.addr}\nዕቃ:${o.items}\nድምር:${o.total} ብር`);
-  ordLinks.innerHTML=`<a class="btn b-wood" href="https://t.me/Guadayeshop?text=${txt}" target="_blank">Telegram</a><a class="btn b-green" href="https://wa.me/251983474897?text=${txt}" target="_blank">WhatsApp</a><a class="btn b-dark" href="tel:0983474897">Call</a>`;
+  ordLinks.innerHTML=`<a class="btn b-wood" href="https://t.me/Guadayeshop?text=${txt}" target="_blank" rel="noopener">✈️ Telegram</a><a class="btn b-green" href="https://wa.me/251983474897?text=${txt}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn b-dark" href="tel:0983474897">📞 Call</a>`;
   cart=[];ccount.textContent="0";e.target.reset();
 }
+
 function openChat(){drawChat("chatList");chatMod.classList.add("open");}
 function sendChat(e,from){
   e.preventDefault();
@@ -204,31 +428,123 @@ function sendChat(e,from){
   drawChat("chatList");drawChat("admChatList");
 }
 function drawChat(elId){
-  document.getElementById(elId).innerHTML=chats.length?chats.map(m=>`<div class="item" style="${m.from==='admin'?'background:#f3e8da':''}"><strong>${m.sender}</strong> <small>${m.t}</small><p>${m.text}</p></div>`).join(""):`<p>መልዕክት የለም</p>`;
+  document.getElementById(elId).innerHTML=chats.length?chats.map(m=>`<div class="item" style="${m.from==='admin'?'background:#f4e6d2;border-left:4px solid var(--wood-mid)':''}"><strong>${m.sender}</strong> <small style="float:right;color:var(--muted)">${m.t}</small><p style="margin-top:4px">${m.text}</p></div>`).join(""):`<p style="color:var(--muted)">መልዕክት የለም</p>`;
 }
-function tapTitle(){taps++;if(taps>=5){taps=0;admBtn.style.display="inline-block";openAdm();}}
-function openAdm(){admBtn.style.display="inline-block";admLogin.style.display=admAuthed?"none":"block";admDash.style.display=admAuthed?"block":"none";admMod.classList.add("open");if(admAuthed){drawAdmP();drawAdmO();drawChat("admChatList");}}
-function doLogin(e){e.preventDefault();if(admPass.value===PASS){admAuthed=true;admPass.value="";openAdm();}else alert("የተሳሳተ Password");}
-function showTab(t){tabP.style.display=t==="p"?"block":"none";tabO.style.display=t==="o"?"block":"none";tabC.style.display=t==="c"?"block":"none";}
+
+function tapTitle(){taps++;if(taps>=5){taps=0;admBtn.style.display="inline-flex";openAdm();}}
+
+function openAdm(){
+  admBtn.style.display="inline-flex";
+  admLogin.style.display=admAuthed?"none":"block";
+  admDash.style.display=admAuthed?"block":"none";
+  admMod.classList.add("open");
+  if(admAuthed){
+    cfgUrl.value=getSupaUrl();
+    cfgKey.value=getSupaKey();
+    drawAdmP();drawAdmO();drawChat("admChatList");
+  }
+}
+
+function togglePassVisibility(){
+  const inp=document.getElementById("admPass");
+  const btn=document.getElementById("togglePassBtn");
+  if(inp.type==="password"){inp.type="text";btn.textContent="🙈 Hide";}
+  else{inp.type="password";btn.textContent="👁 Show";}
+}
+
+function toggleCfgPass(){
+  const inp=document.getElementById("cfgNewPass");
+  inp.type=inp.type==="password"?"text":"password";
+}
+
+function doLogin(e){
+  e.preventDefault();
+  if(admPass.value===getPass()){admAuthed=true;admPass.value="";document.getElementById("admPass").type="password";document.getElementById("togglePassBtn").textContent="👁 Show";openAdm();}
+  else alert("የተሳሳተ Password / Wrong password");
+}
+
+function showTab(t){
+  tabP.style.display=t==="p"?"block":"none";
+  tabO.style.display=t==="o"?"block":"none";
+  tabC.style.display=t==="c"?"block":"none";
+  tabS.style.display=t==="s"?"block":"none";
+}
+
 function pickPhotos(e){
   Array.from(e.target.files||[]).forEach(f=>{
     const r=new FileReader();r.onload=ev=>{
       const im=new Image();im.onload=()=>{
-        const c=document.createElement("canvas"),s=Math.min(1,700/im.width);
+        const c=document.createElement("canvas"),s=Math.min(1,720/im.width);
         c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-        draftPics.push(c.toDataURL("image/jpeg",.72));
-        thumbs.innerHTML=draftPics.map(x=>`<img src="${x}">`).join("");
+        draftPics.push(c.toDataURL("image/jpeg",.74));
+        renderDraftThumbs();
       };im.src=ev.target.result;
     };r.readAsDataURL(f);
   });
 }
+
+function renderDraftThumbs(){
+  thumbs.innerHTML=draftPics.map((x,i)=>`<div class="thumb-frame"><img src="${x}"><button type="button" class="thumb-rm" onclick="draftPics.splice(${i},1);renderDraftThumbs()">✕</button></div>`).join("");
+}
+
 function addProd(e){
   e.preventDefault();
   prods.unshift({id:Date.now()+"",am:pAm.value,en:pEn.value,price:Number(pPrice.value),desc:pDesc.value,pics:[...draftPics]});
-  draftPics=[];thumbs.innerHTML="";e.target.reset();save();render();drawAdmP();
+  draftPics=[];renderDraftThumbs();e.target.reset();save();render();drawAdmP();
 }
-function drawAdmP(){admProdList.innerHTML=prods.map(p=>`<div class="item" style="display:flex;justify-content:space-between"><span>${p.am} — ${p.price} ብር</span><button class="btn b-out" onclick="prods=prods.filter(x=>x.id!=='${p.id}');save();render();drawAdmP()">Delete</button></div>`).join("");}
-function drawAdmO(){admOrdList.innerHTML=ords.length?ords.map(o=>`<div class="item"><strong>${o.id} • ${o.name}</strong> (${o.phone})<br>${o.addr}<br>${o.items} — <b>${o.total} ብር</b></div>`).join(""):`<p>ትዕዛዝ የለም</p>`;}
+
+function drawAdmP(){
+  admProdList.innerHTML=prods.map(p=>`<div class="item" style="display:flex;justify-content:space-between;align-items:center"><span><strong>${p.am}</strong> — ${Number(p.price).toLocaleString()} ብር (${(p.pics||[]).length} ፎቶ)</span><button class="btn b-out b-sm" onclick="prods=prods.filter(x=>x.id!=='${p.id}');save();render();drawAdmP()">Delete</button></div>`).join("");
+}
+
+function drawAdmO(){
+  admOrdList.innerHTML=ords.length?ords.map(o=>`<div class="item"><strong>${o.id} • ${o.name}</strong> (${o.phone})<br>${o.addr}<br>${o.items} — <b>${Number(o.total).toLocaleString()} ብር</b></div>`).join(""):`<p style="color:var(--muted)">ትዕዛዝ የለም</p>`;
+}
+
+function saveSupaConfig(){
+  localStorage.setItem("g_supa_url",cfgUrl.value.trim()||DEFAULT_URL);
+  localStorage.setItem("g_supa_key",cfgKey.value.trim()||DEFAULT_KEY);
+  const np=cfgNewPass.value.trim();
+  if(np){localStorage.setItem("g_pass",np);cfgNewPass.value="";}
+  supaStatus.textContent="✅ ቅንብር ተቀምጧል።";
+}
+
+async function syncToSupabase(){
+  saveSupaConfig();
+  const url=getSupaUrl();
+  const key=getSupaKey();
+  supaStatus.textContent="⏳ ከ Supabase ጋር በመገናኘት ላይ...";
+  try{
+    const res=await fetch(`${url}/rest/v1/products?select=*&limit=20`,{
+      headers:{apikey:key,Authorization:`Bearer ${key}`}
+    });
+    if(res.ok){
+      const remote=await res.json();
+      if(Array.isArray(remote) && remote.length){
+        const mapped=remote.map((r,idx)=>({
+          id:String(r.id||idx+1),
+          am:r.name_am||r.am||r.name||"ምርት",
+          en:r.name_en||r.en||r.name||"Product",
+          price:Number(r.price||0),
+          desc:r.description||r.desc||"",
+          pics:Array.isArray(r.images)?r.images:(r.image?[r.image]:[])
+        }));
+        prods=mapped;
+        save();
+        render();
+        drawAdmP();
+        supaStatus.textContent=`✅ ከ Supabase (${mapped.length} ምርቶች) ተገናኝቷል!`;
+      }else{
+        supaStatus.textContent="✅ ከ Supabase ጋር ግንኙነት ተሳክቷል (በ products ጠረጴዛ ውስጥ አዲስ ረድፍ ገና የለም፤ የአካባቢ ምርቶች ይታያሉ)።";
+      }
+    }else{
+      supaStatus.textContent=`⚠️ ቅንብሩ ተቀምጧል (Supabase response ${res.status}) — Local storage በመስራት ላይ ነው።`;
+    }
+  }catch(err){
+    supaStatus.textContent="⚠️ ቅንብሩ ተቀምጧል፤ Offline/Local ሁነታ በመስራት ላይ ነው።";
+  }
+}
+
 function closeMod(id){document.getElementById(id).classList.remove("open");}
 
 render();
