@@ -73,7 +73,7 @@ header{
 .brand-name span{font-weight:700;color:var(--wood-mid);margin-left:4px}
 
 .hbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-button,input,textarea{font-family:inherit;font-size:.94rem}
+button,input,textarea,select{font-family:inherit;font-size:.94rem}
 .btn{
   border:none;border-radius:999px;padding:8px 14px;font-weight:700;
   cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
@@ -179,7 +179,7 @@ footer{
 .mhead h3{color:var(--wood-dark)}
 .fg{margin-bottom:11px}
 .fg label{display:block;font-weight:700;font-size:.86rem;margin-bottom:4px;color:var(--wood-dark)}
-.fg input,.fg textarea{width:100%;padding:9px 11px;border:1.5px solid #cbb497;border-radius:10px;background:#fff}
+.fg input,.fg textarea,.fg select{width:100%;padding:9px 11px;border:1.5px solid #cbb497;border-radius:10px;background:#fff}
 .item{border:1px solid var(--line);background:var(--cream-bg);border-radius:10px;padding:10px;margin-bottom:8px}
 .chatlist{max-height:220px;overflow-y:auto;margin-bottom:10px}
 .full-photo{width:100%;max-height:68vh;object-fit:contain;border-radius:12px;border:2.5px solid var(--wood-dark);background:#f7efe4}
@@ -340,6 +340,14 @@ footer{
         <form onsubmit="addProd(event)">
           <div class="fg"><label>ስም (አማርኛ)</label><input id="pAm" required placeholder="የምርት ስም በአማርኛ"></div>
           <div class="fg"><label>Name (English)</label><input id="pEn" required placeholder="Product name in English"></div>
+          <div class="fg">
+            <label>ምድብ (Category)</label>
+            <select id="pCat">
+              <option value="cook">ማብሰያ / Cookware</option>
+              <option value="coffee">ቡና እና ሻይ / Coffee & Tea</option>
+              <option value="storage">ማከማቻ / Storage</option>
+            </select>
+          </div>
           <div class="fg"><label>ዋጋ (ብር)</label><input type="number" id="pPrice" required min="1" placeholder="1600"></div>
           <div class="fg">
             <label>ከጋለሪ ተጨማሪ ፎቶዎች ይምረጡ (Framed Gallery)</label>
@@ -387,7 +395,7 @@ footer{
 const DEFAULT_PASS="464919zion";
 const DEFAULT_SECRET="guadaye";
 const DEFAULT_URL="https://uqdkbespccjrkxgeezpi.supabase.co";
-const DEFAULT_KEY="Sb_publishable_MXlQKluaVEoc6JJzngD2nA_GLmbnX2p";
+const DEFAULT_KEY="sb_publishable_MXlQKluaVEoc6JJzngD2nA_GLmbnX2p";
 
 let lang="am", taps=0, activeCat="ALL", cart=[], draftPics=[], pIdx={}, failedAttempts=0, lockUntil=0;
 let admAuthed=localStorage.getItem("g_adm_session")==="1";
@@ -405,9 +413,23 @@ function getSecret(){return localStorage.getItem("g_secret")||DEFAULT_SECRET;}
 function getSupaUrl(){return (localStorage.getItem("g_supa_url")||DEFAULT_URL).replace(/\/+$/,"");}
 function getSupaKey(){return localStorage.getItem("g_supa_key")||DEFAULT_KEY;}
 
+function fallbackHash(str){
+  let h=2166136261;
+  for(let i=0;i<str.length;i++){
+    h^=str.charCodeAt(i);
+    h=Math.imul(h,16777619);
+  }
+  return "fb_"+(h>>>0).toString(16);
+}
+
 async function hashText(str){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  try{
+    if(window.crypto && crypto.subtle){
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+  }catch(_){}
+  return fallbackHash(str);
 }
 
 function save(){
@@ -600,7 +622,8 @@ function renderThumbs(){thumbs.innerHTML=draftPics.map((x,i)=>`<div class="thumb
 
 function addProd(e){
   e.preventDefault();
-  prods.unshift({id:Date.now()+"",am:pAm.value,en:pEn.value,cat:activeCat==="ALL"?"cook":activeCat,price:Number(pPrice.value),desc:pDesc.value,pics:[...draftPics]});
+  const chosenCat=(document.getElementById("pCat")?.value)||(activeCat==="ALL"?"cook":activeCat);
+  prods.unshift({id:Date.now()+"",am:pAm.value,en:pEn.value,cat:chosenCat,price:Number(pPrice.value),desc:pDesc.value,pics:[...draftPics]});
   draftPics=[];renderThumbs();e.target.reset();save();render();drawAdmP();
 }
 
@@ -653,7 +676,7 @@ async function syncSupa(){
   }
 }
 
-/* PWA Manifest & Install Prompt */
+/* PWA Manifest, Clean Cache & Install Prompt */
 let deferredInstallPrompt=null;
 function setupPwa(){
   const iconSvg="data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192'><rect width='192' height='192' rx='36' fill='#4b260f'/><text x='96' y='118' text-anchor='middle' font-size='78' fill='#fff8ee'>ጓ</text></svg>`);
@@ -670,7 +693,27 @@ function setupPwa(){
   document.getElementById("pwaManifestLink").href=URL.createObjectURL(blob);
 
   if("serviceWorker" in navigator){
-    const swCode=`const CACHE='guadaye-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./'])));self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>r)));});`;
+    const swCode=`const CACHE='guadaye-v2';
+self.addEventListener('install',e=>{
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./'])));
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(
+    caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
+      .then(()=>self.clients.claim())
+  );
+});
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith(
+    fetch(e.request).then(res=>{
+      const copy=res.clone();
+      caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});
+      return res;
+    }).catch(()=>caches.match(e.request))
+  );
+});`;
     const swBlob=new Blob([swCode],{type:"application/javascript"});
     navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
   }
